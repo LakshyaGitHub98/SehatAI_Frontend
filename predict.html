@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SehatAI – Symptom Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="dashboard-page">
+  <script>
+    if (!localStorage.getItem('sehat_token')) {
+      window.location.href = 'login.html';
+    }
+  </script>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">Sehat<span>AI</span></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link">
+        <span class="sidebar-icon">💬</span> Chat
+      </a>
+      <a href="predict.html" class="sidebar-link active">
+        <span class="sidebar-icon">🔍</span> Symptom Check
+      </a>
+      <a href="result.html" class="sidebar-link">
+        <span class="sidebar-icon">📋</span> History
+      </a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-user" id="sidebarUser">
+        <div class="sidebar-avatar" id="sidebarAvatar">U</div>
+        <span id="sidebarName">Loading...</span>
+      </div>
+      <button class="btn-logout" id="logoutBtn">Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dash-header">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <div class="dash-header-title">
+        <h2>Symptom Check</h2>
+        <span class="status-online">● Active</span>
+      </div>
+    </header>
+
+    <div class="predict-content">
+      <div class="predict-card">
+        <div class="predict-card-header">
+          <div class="predict-icon">🔍</div>
+          <h2>Describe Your Symptoms</h2>
+          <p>Tell SehatAI what you're experiencing and get personalized guidance.</p>
+        </div>
+
+        <form id="predictForm" novalidate>
+          <div class="form-group">
+            <label for="symptoms">Your Symptoms</label>
+            <textarea
+              id="symptoms"
+              class="form-input form-textarea"
+              placeholder="e.g. I have a sore throat, mild fever since yesterday, and feel tired..."
+              rows="4"
+              required
+            ></textarea>
+          </div>
+
+          <div class="predict-tags-label">Common symptoms (click to add):</div>
+          <div class="symptom-tags" id="symptomTags">
+            <span class="symptom-tag" data-symptom="headache">🤕 Headache</span>
+            <span class="symptom-tag" data-symptom="fever">🌡️ Fever</span>
+            <span class="symptom-tag" data-symptom="cough">😤 Cough</span>
+            <span class="symptom-tag" data-symptom="fatigue">😴 Fatigue</span>
+            <span class="symptom-tag" data-symptom="nausea">🤢 Nausea</span>
+            <span class="symptom-tag" data-symptom="sore throat">😖 Sore Throat</span>
+            <span class="symptom-tag" data-symptom="chest pain">💔 Chest Pain</span>
+            <span class="symptom-tag" data-symptom="shortness of breath">😮‍💨 Short Breath</span>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full" id="predictBtn">
+            <span class="btn-text">Analyze Symptoms</span>
+            <span class="btn-spinner" style="display:none;"></span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Result Area -->
+      <div class="predict-result" id="predictResult" style="display:none;">
+        <div class="result-header">
+          <span class="result-icon">🧠</span>
+          <h3>SehatAI Analysis</h3>
+        </div>
+        <div class="result-body" id="resultBody"></div>
+        <div class="result-footer">
+          <p>⚠️ This is general health information, not a medical diagnosis. Please consult a doctor for proper evaluation.</p>
+          <button class="btn-ghost" id="newCheckBtn">Start New Check</button>
+          <a href="dashboard.html" class="btn-primary">Continue in Chat →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/predict.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

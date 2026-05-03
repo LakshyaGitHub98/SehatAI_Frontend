@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SehatAI – Create Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="auth-page">
+  <div id="toast" class="toast"></div>
+
+  <div class="auth-blob auth-blob-1"></div>
+  <div class="auth-blob auth-blob-2"></div>
+
+  <div class="auth-wrapper">
+    <!-- Left Panel -->
+    <div class="auth-panel-left">
+      <a href="index.html" class="nav-logo">Sehat<span>AI</span></a>
+      <div class="auth-panel-content">
+        <h2>Start your<br />health journey<br />today.</h2>
+        <p>Free to use. No credit card required.</p>
+      </div>
+      <div class="auth-panel-badge">✦ Powered by AI</div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="auth-form-panel">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h1>Create account</h1>
+          <p>Join SehatAI for free health guidance</p>
+        </div>
+
+        <form id="signupForm" novalidate>
+          <div class="form-group">
+            <label for="name">Full name</label>
+            <input type="text" id="name" class="form-input" placeholder="Your name" required />
+            <span class="field-error" id="nameError"></span>
+          </div>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" class="form-input" placeholder="you@example.com" required />
+            <span class="field-error" id="emailError"></span>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-wrapper">
+              <input type="password" id="password" class="form-input" placeholder="Min. 8 characters" required />
+              <button type="button" class="input-toggle" id="togglePwd">👁</button>
+            </div>
+            <span class="field-error" id="passwordError"></span>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full" id="signupBtn">
+            <span class="btn-text">Create Account</span>
+            <span class="btn-spinner" style="display:none;"></span>
+          </button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="login.html">Sign in →</a></p>
+        <p class="auth-terms">By signing up, you agree that SehatAI provides general health information only — not medical advice.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

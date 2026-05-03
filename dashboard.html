@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SehatAI – Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="dashboard-page">
+  <script>
+    // Guard: must be logged in
+    if (!localStorage.getItem('sehat_token')) {
+      window.location.href = 'login.html';
+    }
+  </script>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">Sehat<span>AI</span></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link active">
+        <span class="sidebar-icon">💬</span> Chat
+      </a>
+      <a href="predict.html" class="sidebar-link">
+        <span class="sidebar-icon">🔍</span> Symptom Check
+      </a>
+      <a href="result.html" class="sidebar-link">
+        <span class="sidebar-icon">📋</span> History
+      </a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-user" id="sidebarUser">
+        <div class="sidebar-avatar" id="sidebarAvatar">U</div>
+        <span id="sidebarName">Loading...</span>
+      </div>
+      <button class="btn-logout" id="logoutBtn">Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="dashboard-main">
+    <!-- Top Bar -->
+    <header class="dash-header">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <div class="dash-header-title">
+        <h2>SehatAI Assistant</h2>
+        <span class="status-online">● Online</span>
+      </div>
+      <button class="btn-clear-chat" id="clearChatBtn" title="Clear chat">🗑 Clear</button>
+    </header>
+
+    <!-- Chat Area -->
+    <div class="chat-container" id="chatContainer">
+      <!-- Welcome message injected by JS -->
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="chat-disclaimer">
+      ⚠️ SehatAI provides general health information only. Not a substitute for professional medical advice. In emergencies, call your local emergency services.
+    </div>
+
+    <!-- Input Area -->
+    <div class="chat-input-area">
+      <div class="chat-input-wrapper">
+        <textarea
+          id="chatInput"
+          class="chat-input"
+          placeholder="Describe your symptoms or ask a health question..."
+          rows="1"
+        ></textarea>
+        <button class="chat-send-btn" id="sendBtn" aria-label="Send message">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

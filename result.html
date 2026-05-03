@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SehatAI – History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="dashboard-page">
+  <script>
+    if (!localStorage.getItem('sehat_token')) {
+      window.location.href = 'login.html';
+    }
+  </script>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">Sehat<span>AI</span></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link">
+        <span class="sidebar-icon">💬</span> Chat
+      </a>
+      <a href="predict.html" class="sidebar-link">
+        <span class="sidebar-icon">🔍</span> Symptom Check
+      </a>
+      <a href="result.html" class="sidebar-link active">
+        <span class="sidebar-icon">📋</span> History
+      </a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-user" id="sidebarUser">
+        <div class="sidebar-avatar" id="sidebarAvatar">U</div>
+        <span id="sidebarName">Loading...</span>
+      </div>
+      <button class="btn-logout" id="logoutBtn">Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dash-header">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <div class="dash-header-title">
+        <h2>Conversation History</h2>
+      </div>
+      <button class="btn-clear-chat" id="clearHistoryBtn">🗑 Clear All</button>
+    </header>
+
+    <div class="history-content" id="historyContent">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+
+  <script src="js/result.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
